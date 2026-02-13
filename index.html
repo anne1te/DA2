@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для тебя ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: 'Marck Script', cursive;
+}
+
+/* ---------------- КОНВЕРТ ---------------- */
+
+.envelope-container {
+    height: 100vh;
+    background: #f6d6dc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    transition: 1s ease;
+}
+
+.envelope {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    background: #e8aeb7;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.flap {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-bottom: 100px solid #d98c99;
+    top: -100px;
+    left: 0;
+    transform-origin: bottom;
+    transition: 1s ease;
+}
+
+.open .flap {
+    transform: rotateX(180deg);
+}
+
+.envelope-text {
+    margin-top: 20px;
+    font-size: 28px;
+    color: #b76e79;
+}
+
+/* ---------------- ОСНОВНАЯ СТРАНИЦА ---------------- */
+
+.main-content {
+    display: none;
+    position: relative;
+    height: 100vh;
+    background: #f6d6dc;
+    overflow: hidden;
+}
+
+.title {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 55px;
+    color: #b76e79;
+    text-align: center;
+    z-index: 2;
+    animation: fadeIn 2s ease-in-out;
+}
+
+/* Фото */
+.photo {
+    position: absolute;
+    width: 180px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    transition: 0.4s;
+}
+
+.photo:hover {
+    transform: scale(1.08) rotate(2deg);
+}
+
+.photo1 { top: 40px; left: 40px; transform: rotate(-8deg); }
+.photo2 { top: 60px; right: 40px; transform: rotate(8deg); }
+.photo3 { bottom: 60px; left: 60px; transform: rotate(6deg); }
+.photo4 { bottom: 40px; right: 60px; transform: rotate(-6deg); }
+.photo5 { top: 5%; left: 30%; transform: rotate(5deg); }
+.photo6 { top: 7%; right: 30%; transform: rotate(-5deg); }
+.photo7 { bottom: 5%; left: 30%; transform: rotate(-4deg); }
+.photo8 { bottom: 5%; right: 30%; transform: rotate(4deg); }
+
+/* Сердечки */
+.heart {
+    position: absolute;
+    color: rgba(216, 10, 51, 0.6);
+    animation: float 7s linear infinite;
+    text-shadow: 0 0 10px rgba(246, 3, 51, 0.6);
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0vh) scale(0.7);
+        opacity: 1;
+    }
+   
+    100% {
+        transform: translateY(-75vh) scale(1.9);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- КОНВЕРТ -->
+<div class="envelope-container" id="envelopeContainer">
+    <div class="envelope" onclick="openEnvelope()" id="envelope">
+        <div class="flap"></div>
+    </div>
+    <div class="envelope-text">Нажми, чтобы открыть 💌</div>
+</div>
+
+<!-- ОСНОВНОЙ КОНТЕНТ -->
+<div class="main-content" id="mainContent">
+    <div class="title">С Днем Всех Влюблённых ❤️</div>
+
+    <img src="photo1.jpg" class="photo photo1">
+    <img src="photo2.jpg" class="photo photo2">
+    <img src="photo3.jpg" class="photo photo3">
+    <img src="photo4.jpg" class="photo photo4">
+    <img src="photo5.jpg" class="photo photo5">
+    <img src="photo6.jpg" class="photo photo6">
+    <img src="photo7.jpg" class="photo photo7">
+    <img src="photo8.jpg" class="photo photo8">
+</div>
+
+<script>
+function openEnvelope() {
+    document.getElementById("envelope").classList.add("open");
+
+    setTimeout(() => {
+        document.getElementById("envelopeContainer").style.display = "none";
+        document.getElementById("mainContent").style.display = "block";
+        startHearts();
+    }, 1000);
+}
+
+function startHearts() {
+    setInterval(createHearts, 300);
+}
+
+function createHearts() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 7000);
+}
+</script>
+
+</body>
+</html>
